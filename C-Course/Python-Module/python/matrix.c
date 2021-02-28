@@ -416,7 +416,7 @@ static PyMethodDef MatrixMethods[] = {
 
 static struct PyModuleDef matrixmanmodule = {
     PyModuleDef_HEAD_INIT, // ???
-    .m_name = "matrixman", // mosule name
+    .m_name = "matrixman", // module name
     .m_doc = "Module dedicated to working with matrixes", // doc string
     .m_size = -1, // ???
     .m_methods = MatrixMethods // struct with methods
