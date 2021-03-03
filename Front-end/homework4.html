@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <title>Задание 4</title>
+        <style>
+            .battery {
+                width: 170px;
+                height: 60px;
+                margin-left: auto;
+                margin-right: auto;
+                margin-bottom: 10px;
+                border: 4px solid black;
+            }
+            .battery::after {
+                content: "";
+                display: block;
+				position: relative;
+                right: -100%;
+				top: 33%;
+                width: 10px;
+				height: 33%;
+                background-color: black;
+            }
+            .battery.low{
+                background: linear-gradient(
+                                to right,
+                                red 0%,
+                                red 33%,
+                                white 33%,
+                                white 100%
+                                );
+            }
+            .battery.medium {
+                background: linear-gradient(
+                                to right,
+                                #ffc800 0%,
+                                #ffc800 66%,
+                                white 66%,
+                                white 100%
+                                );
+            }
+            .battery.high {
+                background: #00a957;
+            }
+        </style>
+    </head>
+    <body>
+
+    <div class="battery low"></div>
+
+    <div class="battery medium"></div>
+
+    <div class="battery high"></div>
+
+    </body>
+</html>
