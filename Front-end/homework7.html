@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Обратная связь</title>
+        <style>
+            .feedback {
+                position: relative;
+                top: 100px;
+                left: -385px;
+                width: 380px;
+                height: 140px;
+
+                background: DarkSlateGrey;
+                color: white;
+
+                transition: all 1s;
+            }
+            .feedback::after {
+                content:"Обратная связь";
+                display: block;
+
+                position: absolute;
+                right: -20px;
+                top: 0px;
+                width: 20px;
+                height: 120px;
+
+                padding-top: 10px;
+                padding-bottom: 10px;
+                padding-right: 2px;
+                padding-left: 2px;
+
+                border-top-right-radius: 5px;
+                border-bottom-right-radius: 5px;
+
+                background: #ffbf00;
+                color:black;
+
+                writing-mode: vertical-rl;
+                text-align: center;
+            }
+            .feedback:hover {
+                left: -10px;
+            }
+            .feedback-content {
+                width: 380px;
+                padding: 10px;
+            }
+            #face {
+                width: 120px;
+                height: 120px;
+                float: left;
+
+                margin-right: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="feedback">
+            <div class="feedback-content">
+                <img src="https://thispersondoesnotexist.com/image" id="face" alt="Image of a person that does not exist.">
+                Если у вас возникли вопрос по этому коду звоните мне по телефону: 555-3298. Звонок платный. <br>
+                Если обновить страницу, то лицо поменяется.
+            </div>
+        </div>
+    </body>
+</html>
