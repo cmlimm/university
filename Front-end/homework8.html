@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Задание 8</title>
+        <style>
+            /* верхняя часть меню */
+            ul.menu{
+    		padding: 0;
+
+    		list-style: none;
+    		display: flex;
+            flex-direction: row;
+
+    		cursor: pointer;
+    		}
+
+            /* все пункты, которые непосредственно
+            наследются от верхней части меню */
+            ul.menu > li{
+    		border-right: 2px solid black;
+            border-top: 2px solid black;
+            border-bottom: 2px solid black;
+    		}
+            /* первый пункт верхней части меню */
+            ul.menu:first-child{
+    		border-left: 2px solid black;
+    		}
+
+            /* все --списки-- внутри всех пунктов внутри
+            верхней части меню */
+            ul.menu li ul {
+                border: 2px solid black;
+            }
+
+            /* все пункты внутри верхней части меню */
+            ul.menu li{
+            padding: 10px;
+    		background: yellow;
+            position: relative;
+    		}
+
+            /* все пункты внутри верхней части меню */
+            ul.menu li:hover{
+    			background: orange;
+    		}
+
+            /* все --списки-- внутри верхней части меню */
+            ul.menu ul{
+    		list-style: none;
+    		display: none;
+    		position: absolute;
+            width: 100px;
+    		padding: 0;
+    		}
+
+            /* все --списки-- которые непосредственно
+            наследуются от пунктов которые непосредственно
+            наследуются от верхнего меню */
+            ul.menu > li:hover > ul {
+    			display: block;
+
+                margin-top: 10px;
+                margin-left: -12px;
+    		}
+
+            ul.menu li > ul > li:hover > ul{
+    			display: block;
+
+                left: 100%;
+                top: -2%;
+    		}
+        </style>
+    </head>
+    <body>
+        <ul class="menu">
+            <li>Файл
+                <ul>
+                    <li>Создать</li>
+                    <li>Открыть</li>
+                </ul>
+            </li>
+            <li>Правка
+                <ul>
+                    <li>Вырезать</li>
+                    <li>Копировать</li>
+                    <li>Вставить</li>
+                    <li>Подменю 3
+                        <ul>
+                            <li>Пункт1 </li>
+                            <li>Пункт2</li>
+                            <li>Подменю 4
+                                <ul>
+                                    <li>Пункт1 </li>
+                                    <li>Пункт2</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li>Поиск</li>
+            </ul>
+    </body>
+</html>
