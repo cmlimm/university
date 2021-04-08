@@ -1,5 +1,12 @@
 ```bash
+├── Analytical-Marketing
+├── С-Course
+│   ├── Pointers-Workshop
+│   ├── Python-Module
+│   └── Workshops
 ├── Databases
+├── Forecasting-Methods
+├── Front-end
 ├── Mathematical-Modelling
 ├── Numerical-Methods
 ├── Python-Course
@@ -8,9 +15,5 @@
 │   ├── Language-Processing
 │   ├── RSS-Telegram-Bot
 │   └── Workshops
-├── Workshops-S2020
-└── С-Course
-    ├── Pointers-Workshop
-    ├── Python-Module
-    └── Workshops
+└── Workshops-S2020
 ```
