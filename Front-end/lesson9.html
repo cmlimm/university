@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Урок 9</title>
+        <style>
+            .flex {
+                display: flex;
+                flex-wrap: wrap;
+                width: 80%;
+                margin: 0 auto;
+                height: auto;
+                border: 2px solid black;
+                border-radius: 1%;
+                transition: 0.5s;
+            }
+
+            .right {
+                justify-content: flex-end;
+            }
+
+            .card {
+                width: 100px;
+                height: 100px;
+                margin: 10px;
+
+                border: 2px solid black;
+                border-radius: 5%;
+
+                background: #ffbf00;
+
+                font-size: 24pt;
+                text-align: center;
+                line-height: 100px;
+
+                cursor: pointer;
+                transition: 0.5s;
+            }
+
+            .card.selected {
+                background: #004c4c;
+                color: white;
+            }
+
+        </style>
+        <script>
+            window.onload = onLoad;
+
+            function onLoad() {
+                var els = document.querySelectorAll('.flex .card');
+                for (var i = 0; i < els.length; i++){
+                    var el = els[i];
+                    el.addEventListener('click', changeCardColor2);
+                }
+            }
+
+            function addCard() {
+                var flex = document.querySelector('.flex');
+                var el = document.createElement("div");
+                el.classList.add('card');
+                el.addEventListener('click', removeOnClick);
+                el.innerHTML = String(flex.children.length + 1) + ' :)';
+                var flex = document.querySelector('.flex');
+                flex.appendChild(el);
+            }
+
+            function removeOnClick() {
+                this.remove();
+            }
+            var flexBackgroundWhite = true;
+            function test() {
+                var el = document.querySelector(".flex");
+                console.log(el.innerHTML);
+                if (flexBackgroundWhite) {
+                    el.style = "background: DarkSlateGrey";
+                    el.innerHTML = '<div class="card">1</div>';
+                    // el.className = "flex right"
+                    el.classList.add("right")
+                    // var children = el.childNodes;
+                    // for (var i = 0; i < children.length; i++){
+                    //     children[i].style = "background: #ffbf00";
+                    // }
+                    flexBackgroundWhite = false;
+                } else {
+                    el.style = "background: White";
+                    el.innerHTML = '<div class="card">1</div><div class="card">2</div><div class="card">3</div><div class="card">4</div>';
+                    // el.className = "flex"
+                    el.classList.remove("right")
+                    // var children = el.childNodes;
+                    // for (var i = 0; i < children.length; i++){
+                    //     children[i].style = "background: #ff7f7f";
+                    // }
+                    flexBackgroundWhite = true;
+                }
+
+                // while (el) {
+                //     console.log(el)
+                //     el = el.parentNode;
+                // }
+                // document.querySelectorAll("");
+                // alert("Сейчас изменится цвет фона и количество карточек.");
+            }
+
+            // function changeCardColor(el){
+            //     el.classList.toggle("selected");
+            //     // if (el.classList.contains("selected")) {
+            //     //     el.classList.remove("selected");
+            //     // } else {
+            //     //     el.classList.add("selected")
+            //     // }
+            // }
+
+            function changeCardColor2(){
+                this.classList.toggle("selected");
+                // if (el.classList.contains("selected")) {
+                //     el.classList.remove("selected");
+                // } else {
+                //     el.classList.add("selected")
+                // }
+            }
+        </script>
+    </head>
+    <body>
+        <!-- <button onclick="test()">Кнопка</button> -->
+        <button onclick="addCard()">Добавить</button>
+        <div class="flex">
+            <div class="card">1</div>
+            <div class="card">2</div>
+            <div class="card">3</div>
+            <div class="card">4</div>
+        </div>
+    </body>
+</html>
