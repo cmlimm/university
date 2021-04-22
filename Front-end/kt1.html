@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Мотылева Екатерина Дмитриевна Вариант 11</title>
+        <style>
+            #wrap {
+                display: flex;
+                flex-wrap: wrap;
+
+                position: relative;
+                background: #e0e0e0;
+
+                width: 700px;
+                height: 500px;
+
+                margin: auto;
+
+                padding-left: 15px;
+                padding-right: 15px;
+                padding-top: 30px;
+                padding-bottom: 30px;
+
+                cursor: pointer;
+            }
+            .square {
+                display: inline;
+                position: absolute;
+                width: 90px;
+                height: 90px;
+
+                background: #004b00;
+                border: 2px solid black;
+
+                color: white;
+                text-align: center;
+                line-height: 90px;
+
+                transition: all 3s;
+            }
+            .square.others {
+                position: relative;
+            }
+            .square.rounded {
+                border-radius: 5%;
+            }
+            .square.select {
+                border: 2px solid #ffbf00;
+            }
+            .first {
+                left: 0;
+                top: 0;
+            }
+            .second {
+                right: 0;
+                bottom: 0;
+            }
+            #wrap:hover .first{
+                width: calc(90px + 5%);
+                height: calc(90px + 5%);
+
+                line-height: calc(90px + 5%);
+            }
+            #wrap:hover .second{
+                background: #ffbf00;
+                color: black;
+            }
+            button {
+                margin: 10px;
+            }
+        </style>
+        <script>
+            window.onload = onLoad;
+
+            function onLoad() {
+                var squares = document.querySelectorAll('#wrap .square');
+                for (var i = 0; i < squares.length; i++){
+                    var square = squares[i];
+                    square.addEventListener('click', selectSquare);
+                }
+            }
+
+            function selectSquare() {
+                this.classList.toggle("select");
+
+                var wrap = document.querySelector('#wrap');
+                if (this.parentNode == wrap && this.textContent != "Wrap!") {
+                    this.textContent = 'Wrap!';
+                } else {
+                    this.textContent = '';
+                }
+            }
+
+            function addSquare() {
+                var square = document.createElement("div");
+                square.classList.add('square');
+                square.classList.add('others');
+                square.addEventListener('click', selectSquare);
+
+                var wrap = document.querySelector('#wrap');
+                wrap.appendChild(square);
+            }
+        </script>
+    </head>
+    <body>
+        <h1></h1>
+        <div id="wrap">
+            <div class="square first"></div>
+            <div class="square second rounded"></div>
+        </div>
+        <button onclick="addSquare()">Добавить квадрат</button>
+    </body>
+</html>

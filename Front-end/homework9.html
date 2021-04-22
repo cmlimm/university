@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Домашнее задание</title>
+        <style>
+            .rectangle {
+                display: flex;
+                flex-wrap: wrap;
+                width: 80%;
+                margin: 0 auto;
+                height: auto;
+                border: 2px solid black;
+                border-radius: 2%;
+            }
+            .circle {
+                background: #ffbf00;
+				width: 50px;
+				height: 50px;
+
+                border-radius: 50%;
+
+                margin: 10px;
+
+                cursor: pointer;
+            }
+            .circle.selected {
+                background: red;
+            }
+            button {
+                margin: 10px;
+            }
+        </style>
+        <script>
+            window.onload = onLoad;
+
+            function onLoad() {
+                var circles = document.querySelectorAll('.rectangle .circle');
+                for (var i = 0; i < circles.length; i++){
+                    var circle = circles[i];
+                    circle.addEventListener('click', selectCircle);
+                }
+            }
+
+            function selectCircle(){
+                this.classList.toggle("selected");
+            }
+
+            function addCircle() {
+                var circle = document.createElement("div");
+                circle.classList.add('circle');
+                circle.addEventListener('click', selectCircle);
+
+                var rectangle = document.querySelector('.rectangle');
+                rectangle.appendChild(circle);
+            }
+        </script>
+    </head>
+    <body>
+        <button onclick="addCircle()">Добавить круг</button>
+        <div class="rectangle">
+            <div class="circle">
+            </div>
+        </div>
+    </body>
+</html>
