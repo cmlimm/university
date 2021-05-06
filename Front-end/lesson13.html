@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Кредитная ставка</title>
+        <style media="screen">
+        .inputForm {
+            margin-bottom: 10px;
+        }
+        label {
+            display: inline-block;
+            min-width: 150px;
+            text-align: right;
+        }
+        #creditCalculator {
+            display: flex;
+            flex-direction: column;
+        }
+        #tableAndChart {
+            display: flex;
+            flex-direction: row;
+        }
+        #tableOfPayments {
+            margin: 10px;
+        }
+
+        th, td {
+            padding: 15px;
+        }
+        </style>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script type="text/javascript">
+            function f(r, x, n, a) {
+                result = r*(1 - (1 + x)**(-n))/x - a;
+
+                return result
+            }
+
+            function newtonsMethod(r, n, a, x0 = -0.5) {
+                var eps = 0.0000001;
+                var i = 0;
+                var x = x0;
+                var dx = 0.0000001;
+
+                while(Math.abs(f(r, x, n, a)) > eps) {
+                    var dfx = (f(r, x + dx, n, a) - f(r, x, n, a))/dx;
+                    x = x - f(r, x, n, a)/dfx;
+                    i += 1;
+
+                    if (i > 1000) {
+                        alert("Решение не найдено");
+                        break;
+                    }
+                }
+                return x;
+            }
+
+            function findInterestRate() {
+                var loanAmount = document.querySelector("#loanAmount").value;
+                var creditTerm = document.querySelector("#creditTerm").value;
+                var monthlyPayment = document.querySelector("#monthlyPayment").value;
+
+                loanAmount = parseFloat(loanAmount)
+                creditTerm = 12*parseFloat(creditTerm)
+                monthlyPayment = parseFloat(monthlyPayment)
+
+                var interestRate = newtonsMethod(monthlyPayment, creditTerm, loanAmount);
+                interestRate = (interestRate*12*100).toFixed(2);
+
+                var inputFieldInterestRate = document.querySelector("#interestRate");
+                inputFieldInterestRate.value = interestRate;
+
+                var debtProgress = drawTable(loanAmount, creditTerm, monthlyPayment, interestRate);
+                drawChart(debtProgress);
+            }
+
+            function drawTable(loanAmount, creditTerm, monthlyPayment, interestRate) {
+                var tableOfPayments = document.querySelector("#tableOfPayments")
+                tableOfPayments.innerHTML = '';
+
+                var table = document.createElement("table");
+
+                var headingsRow = document.createElement("tr");
+                columnName = document.createElement("th");
+                columnName.textContent = 'Номер месяца';
+                headingsRow.appendChild(columnName)
+
+                columnName = document.createElement("th");
+                columnName.textContent = 'Долг';
+                headingsRow.appendChild(columnName)
+
+                columnName = document.createElement("th");
+                columnName.textContent = '%';
+                headingsRow.appendChild(columnName)
+
+                columnName = document.createElement("th");
+                columnName.textContent = 'Выплаты';
+                headingsRow.appendChild(columnName)
+
+                columnName = document.createElement("th");
+                columnName.textContent = 'Остаток долга';
+                headingsRow.appendChild(columnName)
+
+                table.appendChild(headingsRow);
+
+                var debtProgress = [];
+
+                for (var i=0; i<creditTerm; i++) {
+                    var row = table.insertRow();
+                    var cell = row.insertCell();
+                    cell.textContent = i + 1;
+
+                    cell = row.insertCell();
+                    cell.textContent = loanAmount.toFixed(2);
+
+                    cell = row.insertCell();
+                    cell.textContent = (loanAmount*interestRate/12/100).toFixed(2);
+
+                    cell = row.insertCell();
+                    cell.textContent = monthlyPayment;
+
+                    debtProgress.push(loanAmount)
+                    loanAmount = loanAmount + loanAmount*interestRate/12/100 - monthlyPayment;
+                    cell = row.insertCell();
+                    cell.textContent = loanAmount;
+                }
+
+                tableOfPayments.appendChild(table);
+
+                return debtProgress
+            }
+
+            function drawChart(debtProgress) {
+    			var canvas = document.querySelector("#chartOfPayments");
+    			var labels = [];
+    			for (var i=0; i < debtProgress.length; i++) {
+    				labels.push(i);
+    			}
+    			const data = {
+    				  labels: labels,
+    				  datasets: [{
+    					label: 'Остаток долга',
+    					backgroundColor: 'rgb(255, 99, 132)',
+    					borderColor: 'rgb(255, 99, 132)',
+    					data: debtProgress,
+    				  }]
+    			};
+    			const config = {
+    			  type: 'line',
+    			  data,
+    			  options: {}
+    			};
+
+    			var myChart = new Chart(
+    				document.getElementById('chartOfPayments'),
+    				config
+    			);
+    		}
+
+        </script>
+    </head>
+    <body>
+        <div id="creditCalculator">
+            <div id="calculations">
+                <div class="inputForm">
+                    <label for="loanAmount">Сумма кредита</label>
+                    <input type="text" id="loanAmount" name="loanAmount" value="100000">
+                </div>
+                <div class="inputForm">
+                    <label for="creditTerm">Срок кредита</label>
+                    <input type="text" id="creditTerm" name="creditTerm" value="10">
+                </div>
+                <div class="inputForm">
+                    <label for="monthlyPayment">Ежемесячный платёж</label>
+                    <input type="text" id="monthlyPayment" name="monthlyPayment" value="1000">
+                </div>
+                <div class="inputForm">
+                    <label for="interestRate">Процентная ставка</label>
+                    <input type="text" id="interestRate" name="interestRate" disabled>
+                </div>
+                <div>
+                    <label for="findInterestRate"></label>
+                    <button type="button" id="findInterestRate" name="findInterestRate"
+                    onclick="findInterestRate()">
+                        Рассчитать процентную ставку
+                    </button>
+                </div>
+            </div>
+            <div id="tableAndChart">
+                <div id="tableOfPayments">
+                </div>
+                <canvas id="chartOfPayments">
+                </canvas>
+            </div>
+        </div>
+    </body>
+</html>
