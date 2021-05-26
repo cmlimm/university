@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Всплытие и захват события</title>
+        <style media="screen">
+            #messageWindow {
+                display: none;
+
+                width: 400px;
+                height: 200px;
+                background: white;
+
+                position: absolute;
+            	top:0;
+            	bottom: 0;
+            	left: 0;
+            	right: 0;
+            	margin: auto;
+
+                border: 2px solid black;
+                border-radius: 5px;
+
+                text-align:center;
+            }
+            #hideMessageButton {
+                position: absolute;
+                bottom: 0;
+                margin-bottom: 10px;
+            }
+            #opacity {
+                display: none;
+
+                position: absolute;
+                top:0;
+            	left: 0;
+                width: 100%;
+                height: 100%;
+
+                background: rgba(100, 100, 100, 0.5);
+            }
+        </style>
+        <script type="text/javascript">
+            function toggleMessageWindowVisibility() {
+				var messageWindow = document.querySelector('#messageWindow');
+                var opacity = document.querySelector('#opacity');
+                var body = document.querySelector('body');
+
+				if (messageWindow.style.display == "block") {
+					messageWindow.style.display = "none";
+                    opacity.style.display = "none";
+				} else {
+					messageWindow.style.display = "block";
+                    opacity.style.display = "block";
+                    displayMessageText();
+				}
+			}
+            function toggleMessageWindowVisibilityBody(event) {
+                var messageWindow = document.querySelector('#messageWindow');
+                var opacity = document.querySelector('#opacity');
+
+                if (event.target == event.currentTarget) {
+                    messageWindow.style.display = "none";
+                    opacity.style.display = "none";
+                }
+            }
+            function displayMessageText() {
+                var messageParagraph = document.querySelector('#messageText');
+                var messageText = document.querySelector("#messageTextInput").value;
+                messageParagraph.textContent = messageText;
+            }
+        </script>
+    </head>
+    <body>
+        <div id="opacity" onclick="toggleMessageWindowVisibilityBody(event)">
+
+        </div>
+        <label for="messageTextInput">Сообщение</label>
+        <input type="text" id="messageTextInput" name="messageTextInput">
+        <button id="showMessageButton" onclick="toggleMessageWindowVisibility()">Показать сообщение</button>
+
+        <div id="messageWindow">
+            <p id="messageText"></p>
+            <button id="hideMessageButton" onclick="toggleMessageWindowVisibility()">Ок</button>
+        </div>
+    </body>
+</html>

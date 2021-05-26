@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <title>Запретить и разрешить</title>
+        <script type="text/javascript">
+            function prevent(event) {
+                if (event.target.tagName == "A") {
+                    event.preventDefault()
+                }
+            }
+
+            function block() {
+                document.addEventListener('click', prevent);
+            }
+
+            function unblock() {
+                document.removeEventListener('click', prevent);
+            }
+
+            // function enable(event) {
+            //     var links = document.querySelectorAll('a');
+            //     for (var i = 0; i < links.length; i++) {
+            //         links[i].removeEventListener("click", prevent);
+            //     }
+            // }
+            //
+            // function disable(event) {
+            //     var links = document.querySelectorAll('a');
+            //     for (var i = 0; i < links.length; i++) {
+            //         links[i].addEventListener("click", prevent);
+            //     }
+            // }
+        </script>
+    </head>
+    <body>
+        <a href="http://www.unecon.ru">unecon</a> <br>
+        <a href="http://www.google.com">google</a> <br>
+        <button id="#enable" onclick="unblock()">Разрешить</button>
+        <button id="#disable" onclick="block()">Запретить</button>
+    </body>
+</html>

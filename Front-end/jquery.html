@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <title>jQuery</title>
+        <style media="screen">
+            .container {
+                display: flex;
+            }
+            .elm {
+                width: 100px;
+                height: 200px;
+                border: 2px solid black;
+
+                text-align: center;
+            }
+        </style>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous">
+        </script>
+        <script>
+            $(function() {
+                $('.elm').on('click', function(ev) {
+                    if ($(this).css('background-color') !== 'rgb(0, 128, 0)') {
+                        $(this).css('background', 'green');
+                    } else $(this).css('background', 'white')
+                })
+            })
+
+            // функция на javascript
+            // function setHTML() {
+            //     var elms = document.querySelectorAll('.elm');
+            //     var text = document.querySelector("#setHTML").value;
+            //
+            //     for (i = 0; i < elms.length; i++) {
+            //         elms[i].innerHTML = text;
+            //     }
+            // }
+
+            // функция на jQuery
+            function setHTML() {
+                var text = $('#setHTML').val();
+                $('.elm').html(text);
+
+                elmBackground = $('.elm').css('background-color');
+
+                if (elmBackground !== 'rgb(255, 165, 0)') {
+                    $('.elm').css('background', 'orange');
+                }
+                else $('.elm').css('background', 'white');
+            }
+        </script>
+    </head>
+    <body>
+        <div class="container">
+            <div class="elm"></div>
+            <div class="elm"></div>
+            <div class="elm"></div>
+            <div class="elm"></div>
+        </div>
+        <label for="setHTML">HTML текст</label>
+        <input type="text" name="setHTML" id="setHTML" value="">
+        <button onclick="setHTML()">HTML</button>
+    </body>
+</html>

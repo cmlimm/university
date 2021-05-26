@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Всплытие и захват события</title>
+        <style media="screen">
+            .square {
+                position: absolute;
+            	top:0;
+            	bottom: 0;
+            	left: 0;
+            	right: 0;
+            	margin: auto;
+            }
+            .square#parent {
+                width: 400px;
+                height: 400px;
+
+                background: blue;
+            }
+            .square#child {
+                width: 200px;
+                height: 200px;
+
+                background: yellow;
+            }
+        </style>
+        <script type="text/javascript">
+            window.onload = onLoad;
+
+			function onLoad() {
+                var parent = document.querySelector('#parent');
+                var child = document.querySelector('#child');
+
+                parent.addEventListener('click', alertParent)
+                child.addEventListener('click', alertChild)
+
+                parent.addEventListener('click', captureParent, true)
+                child.addEventListener('click', captureChild, true)
+                // true разворачивает дерево отслеживания
+            }
+
+            function alertParent(event) {
+                event.stopPropagation();
+                alert("Нажали на parent");
+            }
+
+            function alertChild(event) {
+                event.stopPropagation();
+                alert("Нажали на child");
+            }
+
+            function captureParent(event) {
+                // event.stopPropagation();
+                alert("Захватили parent");
+            }
+
+            function captureChild(event) {
+                // event.stopPropagation();
+                alert("Захватили child");
+            }
+        </script>
+    </head>
+    <body>
+        <div class="square" id="parent">
+            <div class="square" id="child">
+
+            </div>
+        </div>
+    </body>
+</html>
