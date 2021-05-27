@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Мотылева Екатерина Дмитриевна jQuery</title>
+        <style>
+        #main {
+            display: flex;
+
+            margin: 40px;
+
+            border: 2px solid blue;
+
+            flex-direction: row;
+
+            transition: 3s;
+        }
+        .card {
+            width: 100px;
+            height: 200px;
+            margin: 20px;
+            position: relative;
+
+            cursor: pointer;
+
+            border: 2px solid black;
+        }
+
+        .card:nth-child(odd)::after {
+            background-color: blue;
+        }
+
+        .card::after {
+            content: "";
+            display: block;
+            width: 0;
+            height: 0;
+
+            background-color: green;
+            border-radius: 50%;
+
+            transition: 3s;
+        }
+
+        .card:first-child::after, .card:last-child::after {
+            position: absolute;
+            width: 0px;
+            height: 0px;
+
+            background-color: red;
+
+            bottom: 0;
+            right: 0;
+        }
+
+        #main:hover .card::after {
+            display: block;
+            width: 20px;
+            height: 20px;
+
+            background-color: green;
+        }
+
+        #main:hover .card:first-child::after, #main:hover .card:last-child::after {
+            display: block;
+            width: 20px;
+            height: 20px;
+
+            background-color: red;
+        }
+
+        .card.selected {
+            background-color: yellow;
+        }
+        </style>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous">
+        </script>
+        <script>
+            $(onLoad);
+
+            function onLoad() {
+                var cards = $('.card');
+                cards.on('click', function(e) {
+                    $(this).toggleClass('selected');
+                    if ($(this).parent('#main').length) {
+                        alert("Card's parent is main");
+                    }
+                });
+
+                var add = $('#add')
+                add.on('click', function(e) {
+                    var main = $('#main');
+                    var card = $('<div class="card"></div>')
+                    card.on('click', function(e) {
+                    $(this).toggleClass('selected');
+                    if ($(this).parent('#main').length) {
+                        alert("Card's parent is main");
+                    }
+                    });
+                    main.append(card);
+                })
+
+                var remove = $('#remove')
+                remove.on('click', function(e) {
+                    $('.card.selected').remove();
+                })
+
+                var change = $('#change')
+                change.on('click', function(e) {
+                    $('.card').toggleClass('selected');
+                })
+            }
+
+
+        </script>
+    </head>
+    <body>    
+        <div id="main">
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+        </div>
+        <button id="add">Добавить</button>
+        <button id="remove">Удалить</button>
+        <button id="change">Изменить</button>
+    </body>
+</html>

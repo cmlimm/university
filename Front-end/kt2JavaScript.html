@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Мотылева Екатерина Дмитриевна JavaScript</title>
+        <style>
+        #main {
+            display: flex;
+
+            margin: 40px;
+
+            border: 2px solid blue;
+
+            flex-direction: row;
+
+            transition: 3s;
+        }
+        .card {
+            width: 100px;
+            height: 200px;
+            margin: 20px;
+            position: relative;
+
+            cursor: pointer;
+
+            border: 2px solid black;
+        }
+
+        .card:nth-child(odd)::after {
+            background-color: blue;
+        }
+
+        .card::after {
+            content: "";
+            display: block;
+            width: 0;
+            height: 0;
+
+            background-color: green;
+            border-radius: 50%;
+
+            transition: 3s;
+        }
+
+        .card:first-child::after, .card:last-child::after {
+            position: absolute;
+            width: 0px;
+            height: 0px;
+
+            background-color: red;
+
+            bottom: 0;
+            right: 0;
+        }
+
+        #main:hover .card::after {
+            display: block;
+            width: 20px;
+            height: 20px;
+
+            background-color: green;
+        }
+
+        #main:hover .card:first-child::after, #main:hover .card:last-child::after {
+            display: block;
+            width: 20px;
+            height: 20px;
+
+            background-color: red;
+        }
+
+        .card.selected {
+            background-color: yellow;
+        }
+        </style>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous">
+        </script>
+        <script>
+            window.onload = onLoad;
+
+            function onLoad() {
+                var cards = document.querySelectorAll('.card');
+                for (var i = 0; i < cards.length; i++){
+                    var card = cards[i];
+                    card.addEventListener('click', function(e) {
+                        this.classList.toggle("selected");
+                        if (this.parentNode.id === 'main') {
+                            alert("Card's parent is main");
+                        }
+                    });
+                }
+
+                var add = document.querySelector('#add');
+                add.addEventListener('click', function(e) {
+                    var el = document.createElement("div");
+                    el.classList.add('card');
+                    el.addEventListener('click', function(e) {
+                        this.classList.toggle("selected");
+                        if (this.parentNode.id === 'main') {
+                            alert("Card's parent is main");
+                        }
+                    });
+                    var main = document.querySelector('#main');
+                    main.appendChild(el);
+                })
+
+                var remove = document.querySelector('#remove');
+                remove.addEventListener('click', function(e) {
+                    var main = document.querySelector('#main');
+                    var cards = document.querySelectorAll('.card.selected');
+                    for (var i = 0; i < cards.length; i++){
+                        var card = cards[i];
+                        main.removeChild(card);
+                    }
+                })
+
+                var change = document.querySelector('#change');
+                change.addEventListener('click', function(e) {
+                    var cards = document.querySelectorAll('.card');
+                    for (var i = 0; i < cards.length; i++){
+                        var card = cards[i];
+                        card.classList.toggle("selected");
+                    }
+                }) 
+            }
+        </script>
+    </head>
+    <body>    
+        <div id="main">
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+        </div>
+        <button id="add">Добавить</button>
+        <button id="remove">Удалить</button>
+        <button id="change">Изменить</button>
+    </body>
+</html>
