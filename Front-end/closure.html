@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <title>closure</title>
+        <style>
+        </style>
+        <script type="text/javascript">
+            // function f(x) {
+            //     return g;
+
+            //     function g(y) {
+            //         x = x + y;
+
+            //         console.log(x);
+            //     }
+            // }
+
+            // var fn1 = f(1);
+            // fn1(2);
+            // fn1(3);
+
+            // var fn2 = fn1(1);
+            
+            // var obj = {'x': 10, 'y': 20}
+            // obj.x += 15;
+            // obj.z = 30;
+
+            // var prop = 'x';
+            // obj.prop = 20;
+
+            // function f(x) {
+            //     x = 10;
+            // }
+            // f.x = 10;
+
+            function f(x) {
+                var obj = {
+                    'add': add, 
+                    'sub': sub, 
+                    'getX': getX
+                }
+                return obj
+
+                function add(y) {
+                    x += y;
+                    return obj
+                }
+
+                function sub(y) {
+                    x -= y;
+                    return obj
+                }
+
+                function getX() {
+                    return x;
+                }
+            }
+
+            var obj1 = f(1);
+            obj1.add(20).sub(10);
+            console.log(obj1.getX())
+
+        </script>
+    </head>
+    <body>
+    </body>
+</html>
