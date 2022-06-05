@@ -1,0 +1,1 @@
+![comparison plot of different models and actual data, models: linear regression, multiple linear regression, SARIMA, SARIMAX, prophet](https://github.com/cmlimm/uni-projects/blob/master/Forecasting-Methods/project/COMPARISON.PNG?raw=true)
